@@ -1,0 +1,10 @@
+[package]
+name = "ai_inventory_signal_engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+dotenv = "0.15.0"
+serde_json = "1.0.150"
+tokio = { version = "1.52.3", features = ["full"] }
