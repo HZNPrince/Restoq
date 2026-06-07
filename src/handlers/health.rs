@@ -1,8 +1,8 @@
-use axum::{Json, response::IntoResponse};
+use axum::Json;
 
 // API Endpoint function : Health get_health
 pub async fn get_health() -> Json<serde_json::Value> {
     Json(serde_json::json!({
-        "Engine Status" : "Healthy"
+        "engine_status" : "healthy"
     }))
 }
