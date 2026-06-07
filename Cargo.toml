@@ -1,10 +1,25 @@
 [package]
-name = "ai_inventory_signal_engine"
+name = "restoq"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = []
+kafka = ["dep:rdkafka"]
+
 [dependencies]
 axum = "0.8.9"
-dotenv = "0.15.0"
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+futures = "0.3"
+rdkafka = { version = "0.36", features = ["cmake-build"], optional = true }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+serde = { version = "1", features = ["derive"] }
 serde_json = "1.0.150"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid"] }
+thiserror = "2"
 tokio = { version = "1.52.3", features = ["full"] }
+tower-http = { version = "0.6", features = ["trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["serde", "v4"] }
